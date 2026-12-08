@@ -155,7 +155,10 @@ a.tile:focus-visible,
     display: inline-flex;
     align-items: center;
     gap: .55rem;
-    font-size: 1.05rem;
+    font-family: var(--font-heading);
+    font-size: 1.45rem;
+    font-weight: 400;
+    line-height: 1;
 }
 
 .now-dot {
@@ -200,11 +203,24 @@ a.tile:focus-visible,
     .now-status:has(.status-more) .status-lead::after { content: "\2026"; }
 }
 
-.now-next { margin: 1rem 0 0; color: var(--dash-muted); font-size: .85rem; line-height: 1.4; }
+/* Next stop and "Track me" sit at the foot of the tile: stacked by default,
+   on one line (next left, link right) on desktop where the tile is wide enough. */
+.now-foot {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-top: auto;
+    padding-top: 1rem;
+}
+.now-next { margin: 0; color: var(--dash-muted); font-size: .85rem; line-height: 1.4; }
 .now-next[hidden] { display: none; }
 .now-next-label { color: var(--dash-ink); font-weight: 600; }
-
-.tile--now .tile-link { margin-top: auto; padding-top: 1rem; align-self: flex-start; border: 0; }
+.tile--now .tile-link { margin: 0; border: 0; }
+@media (min-width: 961px) {
+    .now-foot { flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 1.5rem; row-gap: .6rem; }
+    .now-next:not([hidden]) + .tile-link { margin-left: auto; }
+}
 
 /* ── Elsewhere ────────────────────────────────────────────── */
 .tile--elsewhere { grid-column: span 4; padding-bottom: 1rem; }
