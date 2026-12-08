@@ -38,10 +38,10 @@
       {{- if and $more (findRE `[.!?]$` $first) }}{{ $lead = substr $first 0 -1 }}{{ $stop = substr $first -1 }}{{ end }}
       <p class="now-status"><span class="status-lead">{{ $lead }}</span>{{ with $stop }}<span class="status-stop">{{ . }}</span>{{ end }}{{ with $more }}<span class="status-more">{{ . }}</span>{{ end }}</p>
       {{- with $d.nomads }}
-      <p class="now-next" data-dash-next hidden><span class="now-next-label">Next</span> <span data-dash-next-text></span></p>
-      {{- end }}
-      {{- with $d.nomads }}
-      <a class="tile-link" href="https://nomads.com/@{{ . }}" target="_blank" rel="noopener noreferrer">Track me <span class="arrow" aria-hidden="true">↗</span></a>
+      <div class="now-foot">
+        <p class="now-next" data-dash-next hidden><span class="now-next-label">Next</span> <span data-dash-next-text></span></p>
+        <a class="tile-link" href="https://nomads.com/@{{ . }}" target="_blank" rel="noopener noreferrer">Track me <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
       {{- end }}
     </article>
 
