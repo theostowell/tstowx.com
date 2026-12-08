@@ -199,6 +199,10 @@ a.tile:focus-visible,
     .now-status:has(.status-more) .status-lead::after { content: "\2026"; }
 }
 
+.now-next { margin: 1rem 0 0; color: var(--dash-muted); font-size: .85rem; line-height: 1.4; }
+.now-next[hidden] { display: none; }
+.now-next-label { color: var(--dash-ink); font-weight: 600; }
+
 .tile--now .tile-link { margin-top: auto; padding-top: 1rem; align-self: flex-start; border: 0; }
 
 /* ── Elsewhere ────────────────────────────────────────────── */
