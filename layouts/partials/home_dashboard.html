@@ -38,6 +38,9 @@
       {{- if and $more (findRE `[.!?]$` $first) }}{{ $lead = substr $first 0 -1 }}{{ $stop = substr $first -1 }}{{ end }}
       <p class="now-status"><span class="status-lead">{{ $lead }}</span>{{ with $stop }}<span class="status-stop">{{ . }}</span>{{ end }}{{ with $more }}<span class="status-more">{{ . }}</span>{{ end }}</p>
       {{- with $d.nomads }}
+      <p class="now-next" data-dash-next hidden><span class="now-next-label">Next</span> <span data-dash-next-text></span></p>
+      {{- end }}
+      {{- with $d.nomads }}
       <a class="tile-link" href="https://nomads.com/@{{ . }}" target="_blank" rel="noopener noreferrer">Track me <span class="arrow" aria-hidden="true">↗</span></a>
       {{- end }}
     </article>
@@ -243,6 +246,32 @@
      The clock uses the timezone in hugo.yaml, so it's hidden whenever Nomads
      puts him outside homeCountry, rather than showing a wrong time. */
   var clock = root.querySelector('[data-dash-clock]');
+
+  /* The next planned stop from Nomads, e.g. "Milan, IT · 11–23 Jan 2027".
+     Dates are calendar days, so they're read and formatted in UTC. */
+  var nextEl = root.querySelector('[data-dash-next]');
+  function showNext(next) {
+    if (!nextEl || !next || !next.city || !next.date_start) return;
+    var day = function (s) { return new Date(s + 'T00:00:00Z'); };
+    var f = function (opts) { return new Intl.DateTimeFormat('en-GB', Object.assign({ timeZone: 'UTC' }, opts)); };
+    var a = day(next.date_start), b = next.date_end ? day(next.date_end) : null;
+    if (isNaN(a)) return;
+    var thisYear = new Date().getUTCFullYear();
+    var lastYear = (b || a).getUTCFullYear();
+    var when;
+    if (!b || isNaN(b) || +a === +b) {
+      when = f({ day: 'numeric', month: 'short' }).format(a);
+    } else if (a.getUTCMonth() === b.getUTCMonth() && a.getUTCFullYear() === b.getUTCFullYear()) {
+      when = a.getUTCDate() + '\u2013' + f({ day: 'numeric', month: 'short' }).format(b);
+    } else {
+      when = f({ day: 'numeric', month: 'short' }).format(a) + ' \u2013 ' + f({ day: 'numeric', month: 'short' }).format(b);
+    }
+    if (lastYear !== thisYear) when += ' ' + lastYear;
+    var code = (next.country_code || '').toUpperCase();
+    nextEl.querySelector('[data-dash-next-text]').textContent =
+      (code ? next.city + ', ' + code : next.city) + ' \u00b7 ' + when;
+    nextEl.hidden = false;
+  }
   if (clock && window.Intl) {
     var home = clock.dataset.home || '';
     var place = clock.textContent.trim(), showTime = true;
@@ -260,6 +289,7 @@
           place = code ? now.city + ', ' + code : now.city;
           showTime = !home || code === home.toUpperCase();
           tick();
+          showNext(data.location.next);
         })
         .catch(function () {});
     }
