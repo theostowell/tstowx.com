@@ -27,7 +27,7 @@
 
     <article class="tile tile--now">
       <div class="now-head">
-        <span class="now-live"><span class="now-dot" aria-hidden="true"></span>Now</span>
+        <span class="now-live"><span class="now-dot" aria-hidden="true"></span>Location</span>
         <span class="now-clock" data-dash-clock data-tz="{{ $d.timezone | default "Europe/London" }}" data-home="{{ $d.homeCountry }}"{{ with $d.nomads }} data-nomads="{{ . }}"{{ end }}>{{ $d.location }}</span>
       </div>
       {{- /* Split off the first sentence so tablets can show just that, with an ellipsis. */}}

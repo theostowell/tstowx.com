@@ -154,7 +154,8 @@ a.tile:focus-visible,
 .now-live {
     display: inline-flex;
     align-items: center;
-    gap: .45rem;
+    gap: .55rem;
+    font-size: 1.05rem;
 }
 
 .now-dot {
