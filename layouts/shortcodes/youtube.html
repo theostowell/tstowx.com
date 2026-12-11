@@ -1,0 +1,21 @@
+{{- /*
+  Overrides Hugo's built-in youtube shortcode, whose bare inline-styled wrapper
+  has no margins and runs into the next line. Every {{< youtube ID >}} now
+  renders the site's own .youtube-video box (16:9, spaced, privacy-enhanced),
+  the same markup as the youtube-video shortcode.
+*/ -}}
+{{- $id := .Get "id" | default (.Get 0) -}}
+{{- if $id -}}
+<div class="youtube-video">
+  <iframe
+    src="https://www.youtube-nocookie.com/embed/{{ $id }}"
+    title="{{ .Get "title" | default "YouTube video" }}"
+    loading="lazy"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+  </iframe>
+</div>
+{{- else -}}
+  {{- errorf "youtube shortcode on %q needs a video ID" .Page.File.Path -}}
+{{- end -}}

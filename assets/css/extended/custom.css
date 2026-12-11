@@ -448,6 +448,7 @@ body:has(.post-single) {
 
 .youtube-video iframe {
     position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     border: 0;
@@ -862,11 +863,12 @@ body:has(#supascribe-popup-widget) {
     font-style: italic;
 }
 
-/* Fundamentalised back issues (/fm/) */
+/* Fundamentalised back issues (/fm/). The bottom margin matches the 3rem
+   /writing/ leaves after each year group, so the list doesn't run into the footer. */
 .fm-issues {
   list-style: none;
   padding: 0;
-  margin: 0;
+  margin: 0 0 3rem;
 }
 .fm-issue a {
   display: grid;
@@ -970,6 +972,55 @@ body:has(#supascribe-popup-widget) {
   outline-offset: 2px;
 }
 
+/* On essays the colophon sits inside the article card, opened by a hairline
+   that runs the card's full width (bleeding through its side padding). */
+.post-single .substack-cta {
+  margin: 3rem -2.35rem 0;
+  padding: 2.25rem 2.35rem 0.75rem;
+  border-top: 1px solid #d9d6d0;
+}
+.post-single .substack-cta::before { content: none; }
+/* Inside the card a small wordmark heads the colophon in place of a sentence. */
+.substack-cta-wordmark {
+  display: block;
+  width: 140px;
+  height: auto;
+  margin: 0 0 1.5rem;
+}
+/* On issues the pager and the "find me" line also sit inside the card, under the
+   buttons. The pager's rules run the card's full width like the divider above,
+   while its text stays on the card's text column. */
+.post-single .issue-nav {
+  margin: 2.25rem -2.35rem 0;
+}
+.post-single .issue-nav-item--prev { padding-left: 2.35rem; }
+.post-single .issue-nav-item--next { padding-right: 2.35rem; }
+.post-single .issue-nav-item:only-child { padding-inline: 2.35rem; }
+/* The "find me" line closes the card with the same 2.25rem above and below it
+   (0.75rem here plus the card's 1.5rem bottom padding). */
+.post-single > .substack-cta-elsewhere {
+  margin: 2.25rem 0 0.75rem;
+}
+.substack-cta-elsewhere {
+  margin: 1.5rem 0 0;
+  color: var(--secondary);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+.substack-cta-elsewhere a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+.substack-cta-elsewhere a:hover { color: var(--primary); }
+@media (max-width: 480px) {
+  .post-single .substack-cta {
+    margin: 2.25rem -1.2rem 0;
+    padding: 1.5rem 1.2rem 0.5rem;
+  }
+}
+
 /* Previous / next issue: a ruled row under the colophon, older on the left and
    newer on the right, split by a hairline. A lone neighbour (first and last
    issues) takes the whole row instead of leaving half of it empty. */
@@ -1055,6 +1106,8 @@ body:has(#supascribe-popup-widget) {
   }
   .issue-nav-item--next { border-left: 0; }
   .issue-nav-item--prev + .issue-nav-item--next { border-top: 1px solid #d9d6d0; }
+  .post-single .issue-nav-item--prev,
+  .post-single .issue-nav-item--next { padding-inline: 2.35rem; }
 }
 /* Matches the card's narrow-screen padding (1.2rem); the two routes stack full width. */
 @media (max-width: 480px) {
@@ -1063,6 +1116,11 @@ body:has(#supascribe-popup-widget) {
     margin-left: calc(1.2rem + 1px);
     margin-right: calc(1.2rem + 1px);
   }
+  .post-single .issue-nav { margin: 1.5rem -1.2rem 0; }
+  .post-single .issue-nav-item--prev,
+  .post-single .issue-nav-item--next,
+  .post-single .issue-nav-item:only-child { padding-inline: 1.2rem; }
+  .post-single > .substack-cta-elsewhere { margin: 1.5rem 0 0.5rem; }
   .substack-cta-text { font-size: 1.2rem; }
   .substack-cta-actions {
     display: grid;

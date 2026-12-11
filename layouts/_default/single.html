@@ -72,6 +72,20 @@
   </div>
   {{- end }}
 
+  {{- /* Essays: the Substack colophon, previous / next (older left, newer right), then where to find me. */ -}}
+  {{- $essays := partialCached "essay_list.html" . "essays" -}}
+  {{- if in $essays . }}
+  {{- partial "substack_cta.html" . }}
+  {{- $older := "" }}{{ $newer := "" }}{{ $found := false }}
+  {{- range $essays }}
+    {{- if $found }}{{ if not $older }}{{ $older = . }}{{ end }}
+    {{- else if eq .RelPermalink $.RelPermalink }}{{ $found = true }}
+    {{- else }}{{ $newer = . }}{{ end }}
+  {{- end }}
+  {{- partial "pager.html" (dict "older" $older "newer" $newer "kind" "essay") }}
+  {{- partial "find_me.html" . }}
+  {{- end }}
+
   <footer class="post-footer">
     {{- $tags := .Language.Params.Taxonomies.tag | default "tags" }}
     <ul class="post-tags">
@@ -91,8 +105,6 @@
   {{- partial "comments.html" . }}
   {{- end }}
   </article>
-
-  {{- partial "substack_cta.html" . }}
   {{- end }}{{/* end else: a real page hosted here */}}
 
   {{- end }}{{/* end main */}}

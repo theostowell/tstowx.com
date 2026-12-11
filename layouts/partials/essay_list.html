@@ -1,0 +1,8 @@
+{{- /* Every essay hosted on this site, newest first: notes of type
+       writing/substack/place/note that render here (see outbound.html),
+       Fundamentalised issues excluded. Shared by /writing/ and the essay pager. */ -}}
+{{- $essays := slice -}}
+{{- range where (where site.RegularPages "Params.timeline_type" "in" (slice "writing" "substack" "place" "note")) "Section" "ne" "fm" -}}
+  {{- if not (partial "outbound.html" .).external }}{{ $essays = $essays | append . }}{{ end -}}
+{{- end -}}
+{{- return ($essays | collections.Uniq).ByDate.Reverse -}}

@@ -1,0 +1,22 @@
+{{- /*
+  Previous / next row at the foot of an issue or essay. Older on the left,
+  newer on the right; a lone neighbour takes the whole row.
+  Context: dict "older" (page or "") "newer" (page or "") "kind" ("issue" | "essay").
+*/ -}}
+{{- $kind := .kind -}}
+{{- if or .older .newer }}
+<nav class="issue-nav" aria-label="More {{ $kind }}s">
+  {{- with .older }}
+  <a class="issue-nav-item issue-nav-item--prev" href="{{ .RelPermalink }}" rel="prev">
+    <span class="issue-nav-label"><span class="issue-nav-arrow" aria-hidden="true">←</span><span>{{ if eq $kind "issue" }}Issue {{ printf "%03d" (int .Params.issue) }}{{ else }}Previous essay{{ end }}</span></span>
+    <span class="issue-nav-title">{{ .Title }}</span>
+  </a>
+  {{- end }}
+  {{- with .newer }}
+  <a class="issue-nav-item issue-nav-item--next" href="{{ .RelPermalink }}" rel="next">
+    <span class="issue-nav-label"><span>{{ if eq $kind "issue" }}Issue {{ printf "%03d" (int .Params.issue) }}{{ else }}Next essay{{ end }}</span><span class="issue-nav-arrow" aria-hidden="true">→</span></span>
+    <span class="issue-nav-title">{{ .Title }}</span>
+  </a>
+  {{- end }}
+</nav>
+{{- end }}

@@ -1,0 +1,3 @@
+{{- /* Where else to find me: the social profiles from SocialIcons (bar Substack), then the ventures and the timeline. */ -}}
+{{- $links := slice }}{{ range where site.Params.SocialIcons "name" "ne" "Substack" }}{{ $links = $links | append (printf `<a href="%s" target="_blank" rel="noopener">%s</a>` .url .name) }}{{ end -}}
+<p class="substack-cta-elsewhere">You can also find me on {{ delimit $links ", " " and " | safeHTML }}. I run <a href="https://parazettel.com" target="_blank" rel="noopener">PARAZETTEL</a> and I'm building <a href="https://www.proselab.io" target="_blank" rel="noopener">ProseLab</a>, and the rest is on the <a href="{{ "" | relLangURL }}">timeline</a>.</p>
